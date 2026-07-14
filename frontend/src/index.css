@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream-100 min-h-screen text-gray-800;
+    font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-2.5 bg-primary-500 text-white rounded-full shadow-sm hover:bg-primary-600 transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-white text-primary-600 border border-primary-300 rounded-full hover:bg-primary-50 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-green-pill {
+    @apply px-5 py-2 bg-primary-500 text-white rounded-full shadow-sm hover:bg-primary-600 transition-all duration-200 active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 p-6 border border-primary-100/40;
+  }
+
+  .card-flat {
+    @apply bg-white rounded-2xl border border-primary-100/40 p-5;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold text-gray-800 text-center mb-2;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-gray-500 text-center mb-6;
+  }
+
+  .page-title-decoration::after {
+    content: '';
+    @apply block w-12 h-0.5 bg-primary-500 mx-auto mt-3;
+  }
+
+  .tag-stable {
+    @apply px-3 py-1 rounded-full text-xs font-medium text-white;
+    background-color: #7FB069;
+  }
+
+  .tag-mild {
+    @apply px-3 py-1 rounded-full text-xs font-medium text-white;
+    background-color: #E6B85C;
+  }
+
+  .tag-moderate {
+    @apply px-3 py-1 rounded-full text-xs font-medium text-white;
+    background-color: #E07A5F;
+  }
+
+  .tag-severe {
+    @apply px-3 py-1 rounded-full text-xs font-medium text-white;
+    background-color: #C0392B;
+  }
+}
+
+/* 顶部装饰条 - 五音疗愈风格 */
+.top-decoration {
+  background: linear-gradient(180deg, #2d5a26 0%, #234220 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.top-decoration::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: inherit;
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 6px, #000 7px);
+  mask-image: radial-gradient(circle at 50% 100%, transparent 6px, #000 7px);
+  background-size: 24px 12px;
+  background-position: center bottom;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FBF1D9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6da846;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a7331;
+}
+
+/* 评测题选项圆角按钮 */
+.choice-btn {
+  @apply w-9 h-9 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-all cursor-pointer;
+  border-color: #4a8c3f;
+  color: #4a8c3f;
+  background: white;
+}
+
+.choice-btn:hover {
+  background: #f0f7e8;
+}
+
+.choice-btn.active {
+  background: #4a8c3f;
+  color: white;
+  border-color: #4a8c3f;
+  box-shadow: 0 2px 8px rgba(74, 140, 63, 0.3);
+}

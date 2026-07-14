@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc6f"/>
+      <stop offset="100%" stop-color="#a9c14a"/>
+    </linearGradient>
+  </defs>
+  <path d="M100,30 C140,30 165,55 165,90 C165,115 145,135 125,140 C140,135 150,120 150,105 C150,80 130,65 105,70 C120,75 130,90 130,105 C130,120 115,135 100,135 C85,135 70,120 70,105 C70,90 80,75 95,70 C70,65 50,80 50,105 C50,120 60,135 75,140 C55,135 35,115 35,90 C35,55 60,30 100,30 Z" fill="url(#leafGrad)" stroke="#27AE60" stroke-width="2"/>
+  <text x="100" y="170" font-size="20" text-anchor="middle" fill="#1a5276" font-weight="bold">五音</text>
+</svg>
