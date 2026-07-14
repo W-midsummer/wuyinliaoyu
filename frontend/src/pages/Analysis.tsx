@@ -200,12 +200,12 @@ export default function Analysis() {
       {/* 操作按钮 */}
       <div className="flex flex-wrap gap-3">
         <Link to={`/intervention?assessment_id=${assessmentId}`} className="btn-green-pill">
-          查看个性化五音处方 →
+          查看个性化五音方案 →
         </Link>
         <Link to="/archive" className="btn-secondary">📁 我的档案</Link>
         <a href={`/api/archive/export/pdf/${assessmentId}`} target="_blank" className="btn-secondary">📄 学术版PDF</a>
         <a href={`/api/archive/export/pdf-popular/${assessmentId}`} target="_blank" className="btn-secondary">🌿 通俗版PDF</a>
-        <a href={`/api/archive/export/prescription-pdf/${assessmentId}`} target="_blank" className="btn-secondary">🎵 处方报告</a>
+        <a href={`/api/archive/export/prescription-pdf/${assessmentId}`} target="_blank" className="btn-secondary">🎵 方案报告</a>
         <a href={`/api/archive/export/excel/${assessmentId}`} className="btn-secondary">📊 Excel数据</a>
       </div>
     </div>

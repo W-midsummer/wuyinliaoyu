@@ -14,7 +14,53 @@ export default function Intervention() {
   const [currentTime, setCurrentTime] = useState(0)
   const [trackDuration] = useState(199) // 03:19
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const audioCtxRef = useRef<AudioContext | null>(null)
+  const oscRef = useRef<OscillatorNode | null>(null)
+  const gainRef = useRef<GainNode | null>(null)
   const timerRef = useRef<any>(null)
+
+  // 五音对应频率（基于C宫调，徵角宫商羽）
+  const tuneFreq: Record<string, number> = {
+    '徵': 392,  // G4
+    '角': 329,  // E4
+    '宫': 261,  // C4
+    '商': 293,  // D4
+    '羽': 220,  // A3
+  }
+
+  const startTone = (tune: string) => {
+    try {
+      if (!audioCtxRef.current) {
+        audioCtxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)()
+      }
+      const ctx = audioCtxRef.current
+      if (ctx.state === 'suspended') ctx.resume()
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'sine'
+      osc.frequency.value = tuneFreq[tune] || 261
+      gain.gain.setValueAtTime(0, ctx.currentTime)
+      gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 0.5)
+      osc.connect(gain).connect(ctx.destination)
+      osc.start()
+      oscRef.current = osc
+      gainRef.current = gain
+    } catch (e) {
+      console.warn('Web Audio 启动失败:', e)
+    }
+  }
+
+  const stopTone = () => {
+    try {
+      if (oscRef.current && gainRef.current && audioCtxRef.current) {
+        const ctx = audioCtxRef.current
+        gainRef.current.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.3)
+        oscRef.current.stop(ctx.currentTime + 0.3)
+        oscRef.current = null
+        gainRef.current = null
+      }
+    } catch {}
+  }
 
   useEffect(() => {
     if (assessmentId) {
@@ -29,10 +75,13 @@ export default function Intervention() {
       setPlaying(null)
       setCurrentTime(0)
       clearInterval(timerRef.current)
+      stopTone()
       return
     }
     setPlaying(track.id)
     setCurrentTime(0)
+    // 真播音
+    if (track.tune) startTone(track.tune)
     if (prescription) {
       recordListening({
         prescription_id: prescription.id,
@@ -47,6 +96,7 @@ export default function Intervention() {
         if (t >= trackDuration) {
           clearInterval(timerRef.current)
           setPlaying(null)
+          stopTone()
           return 0
         }
         return t + 1
@@ -54,6 +104,14 @@ export default function Intervention() {
     }, 1000)
   }
 
+  // 组件卸载时清理
+  useEffect(() => {
+    return () => {
+      clearInterval(timerRef.current)
+      stopTone()
+      if (audioCtxRef.current) audioCtxRef.current.close().catch(() => {})
+    }
+  }, [])
   useEffect(() => {
     return () => clearInterval(timerRef.current)
   }, [])
@@ -85,7 +143,7 @@ export default function Intervention() {
     <div className="max-w-4xl mx-auto px-4 py-8 fade-in">
       {/* 标题 */}
       <div className="text-center mb-8">
-        <h1 className="page-title page-title-decoration">SPA 五音疗愈处方</h1>
+        <h1 className="page-title page-title-decoration">SPA 五音疗愈方案</h1>
         <p className="page-subtitle">基于 SPA 模型生成的个性化音乐干预方案</p>
       </div>
 

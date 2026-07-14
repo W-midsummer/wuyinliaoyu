@@ -3,8 +3,13 @@ SQLAlchemy 数据库模型
 """
 from sqlalchemy import Column, Integer, String, Text, Float, DateTime, ForeignKey, Boolean, JSON
 from sqlalchemy.orm import relationship
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from .database import Base
+
+# 北京时间 (UTC+8)
+BEIJING_TZ = timezone(timedelta(hours=8))
+def beijing_now():
+    return datetime.now(BEIJING_TZ).replace(tzinfo=None)  # SQLite 不支持时区，去掉 tzinfo
 
 
 class User(Base):
@@ -19,7 +24,7 @@ class User(Base):
     gender = Column(String(10), nullable=True)
     phone = Column(String(20), nullable=True)
     role = Column(String(20), default="user")  # user / admin
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=beijing_now)
 
     assessments = relationship("Assessment", back_populates="user")
 
@@ -46,7 +51,7 @@ class Assessment(Base):
     answers = Column(JSON, nullable=False)  # 50个答案[1-5]
     is_valid = Column(Boolean, default=True)  # 是否有效
     invalid_reason = Column(String(200), nullable=True)
-    created_at = Column(DateTime, default=datetime.utcnow, index=True)
+    created_at = Column(DateTime, default=beijing_now, index=True)
 
     user = relationship("User", back_populates="assessments")
     spa_result = relationship("SPAResult", back_populates="assessment", uselist=False)
@@ -69,7 +74,7 @@ class SPAResult(Base):
     primary_emotion = Column(String(20))  # 核心失调情志
     secondary_emotion = Column(String(20))  # 兼夹情志
     composite_pattern = Column(String(50), nullable=True)  # 复合证型
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=beijing_now)
 
     assessment = relationship("Assessment", back_populates="spa_result")
 
@@ -114,7 +119,7 @@ class MusicPrescription(Base):
     cycle = Column(String(50), default="4周/疗程")
     notes = Column(Text)  # 注意事项
     logic = Column(Text)  # 干预逻辑
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=beijing_now)
 
     assessment = relationship("Assessment", back_populates="prescription")
 
@@ -130,7 +135,7 @@ class ListeningRecord(Base):
     track_id = Column(Integer, ForeignKey("music_tracks.id"))
     duration_minutes = Column(Integer, default=0)
     completed = Column(Boolean, default=False)
-    listened_at = Column(DateTime, default=datetime.utcnow, index=True)
+    listened_at = Column(DateTime, default=beijing_now, index=True)
 
 
 class Setting(Base):
@@ -151,4 +156,4 @@ class AuditLog(Base):
     assessment_id = Column(Integer, ForeignKey("assessments.id"), index=True)
     step = Column(String(50))
     detail = Column(Text)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=beijing_now)

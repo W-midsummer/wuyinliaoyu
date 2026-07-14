@@ -176,8 +176,8 @@ def full_spa_analysis(answers: List[int]) -> Dict:
     result["primary_emotion"] = sorted_dims[0][0]
     result["secondary_emotion"] = sorted_dims[1][0]
 
-    # 复合证型判定（多维度同时中重度）
-    heavy_dims = [d for d, s in S_values.items() if s < 2]
+    # 复合证型判定：只要有 ≥2 个维度失衡（包含轻/中/重），就识别复合证型
+    heavy_dims = [d for d in result["dimensions"] if result["dimensions"][d]["level"] != "稳态平和"]
     if len(heavy_dims) >= 2:
         result["composite_pattern"] = detect_composite_pattern(heavy_dims)
 
